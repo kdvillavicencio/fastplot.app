@@ -1,20 +1,46 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
+import Header from './components/Header.vue'
+import Data from './components/Data.vue'
+import Chart from './components/Chart.vue'
+// import HelloWorld from './components/HelloWorld.vue'
 </script>
 
 <template>
-  <div>
+  <Header />
+  <div class="root-container">
+    <Data class="data-container" />
+    <Chart class="chart-container"/>
+  </div>
+  <!-- <div>
     <a href="https://vitejs.dev" target="_blank">
       <img src="/vite.svg" class="logo" alt="Vite logo" />
     </a>
     <a href="https://vuejs.org/" target="_blank">
       <img src="./assets/vue.svg" class="logo vue" alt="Vue logo" />
     </a>
-  </div>
-  <HelloWorld msg="Vite + Vue" />
+  </div> -->
+  <!-- <HelloWorld msg="Vite + Vue" /> -->
+  
 </template>
 
 <style scoped>
+.root-container {
+  display: flex;
+  flex-direction: row;
+  /* justify-content: space-around; */
+  /* max-width: 800px; */
+  margin: 100px auto;
+  padding: 10px;
+}
+
+.data-container {
+  flex: 1;
+}
+
+.chart-container {
+  flex: 2;
+}
+
 .logo {
   height: 6em;
   padding: 1.5em;
