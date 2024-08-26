@@ -1,7 +1,8 @@
 <template>
-  <div>
+  <div>  
+    <Toast position="bottom-left" group="bl" />
+
     <!-- Details -->
-    
     <!--
     <div class="series-control">
       <label for="seriesSelect">Data Series</label>
@@ -31,6 +32,7 @@
     
     <div class="m-4"> -->
       <Fieldset legend="📝 Data Points" :toggleable="true">
+      <small id="datapoints-help" class="text-slate-500">Allows comma- or tab-separated (eg. from spreadsheet) pairs.</small>    
       <Textarea
         class="overflow-y-auto"
         :readonly="(datasourceType === 'datapoints') ? false : true"
@@ -104,7 +106,7 @@
           <label for="chart-point" class="mb-2">Data Point Size</label>
           <InputNumber class="" v-model="seriesSettings.pointSize" mode="decimal" showButtons :min="1" :max="10" :step="1" fluid />
         </div>
-        <div class="flex-1">
+        <div class="flex-1">my-2 
           <label for="chart-point" class="mb-2">Data Points Color</label>
           <InputGroup>
             <ColorPicker v-model="seriesSettings.pointColor" />
@@ -139,11 +141,13 @@
 
 <script setup lang="ts">
 import { ref, reactive } from 'vue'
+import { useToast } from 'primevue/usetoast';
 import { DataSourceType, DataPoint, EQUATION_TYPES } from "../types/DataTypes"
 import { useDataSeriesStore } from '../stores/chartStore'
 
 const dataseriesStore = useDataSeriesStore()
 const activeDataSeries = dataseriesStore.getDataSeries
+const toast = useToast()
 
 const datasourceType = ref<DataSourceType>('datapoints')
 // const inputTypeList = ref([
@@ -180,7 +184,7 @@ const eqSettings = reactive(dataseriesStore.getEquationSettings)
 function parseDataPoints(datapoint: Array<DataPoint>) {
   let stringData = ''
   for (const dp of datapoint) {
-    stringData += `${dp[0]},${dp[1]}\n`
+    stringData += `${dp[0]}, ${dp[1]}\n`
   }
   return stringData
 }
@@ -203,15 +207,26 @@ function updateRawDataPoints() {
   let regressionData: Array<[number, number]> = []
   const dpString = datapoints.value
   const dpArray = dpString.split('\n')
-  dpArray.forEach((dp) => {
+  dpArray.forEach((dp, i) => {
+    if (dp === '') { return }
     try {
       const xy = dp.split(/,|\t/)
-      if (xy.length !== 2) { throw 'Error'}
+      if (xy.length !== 2) { throw `Row ${i+1}: number pair required`}
+      if (!Number(xy[0]) || !Number(xy[1])) { throw `Row ${i+1}: Not a number` }
+
       regressionData.push([ Number(xy[0]), Number(xy[1]) ])
       if (Number(xy[0]) < xMin) { xMin = Number(xy[0]) }
       if (Number(xy[0]) > xMax) { xMax = Number(xy[0]) }
+
     } catch (err) {
       console.error(err)
+      toast.add({ 
+        severity: 'error', 
+        summary: 'Data Point Error', 
+        detail: err, 
+        group: 'bl', 
+        life: 5000 
+      });
     }
   })
 
