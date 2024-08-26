@@ -23,6 +23,8 @@ export class DataSeries {
   fitChartDataPoints: Array<ChartDataPoint> = []
   
   regression?: RegressionResult
+  xMin = 0
+  xMax = 0
   xScale: 'x' = 'x'
   yScale: 'y' = 'y'
 
@@ -101,10 +103,12 @@ export class DataSeries {
     this.fitDataPoints.push(...dpArray)
   }
 
-  generateEquation(): RegressionResult {
+  generateEquation(xMin?: number, xMax?: number): RegressionResult {
+    if (xMin) { this.xMin = xMin }
+    if (xMax) { this.xMax = 1.1 * xMax }
     const eqSettings = this.equationSettings
     this.regression = this.curveFit(eqSettings.type, { order: eqSettings.order, precision: eqSettings.precision})
-    this.generateFitDataPoints(0,200,20)
+    this.generateFitDataPoints(this.xMin, this.xMax, 20)
     return this.regression
   }
 
@@ -146,20 +150,20 @@ const defaultRawSeriesSettings: SeriesSettings = {
   scale: 'y',
   pointSize: 4,
   pointSizeHover: 6,
-  pointColor: 'ff0000',
+  pointColor: 'FF6384', //'FFAD60',
   lineSize: 2,
-  borderColor: '0000ff',
+  borderColor: 'C92246', //'A02334',
   showLine: false,
 }
 
 const defaultFitSeriesSettings: SeriesSettings = {
   name: 'Curve fit',
   scale: 'y',
-  pointSize: 0.2,
-  pointSizeHover: 0.2,
-  pointColor: 'ff000080',
-  lineSize: 2,
-  borderColor: 'ff000080',
+  pointSize: 0.4,
+  pointSizeHover: 0.4,
+  pointColor: '4CCD9990',
+  lineSize: 3,
+  borderColor: '4CCD9990',
   showLine: true,
 }
 

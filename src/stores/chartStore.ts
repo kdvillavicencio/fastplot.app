@@ -12,9 +12,9 @@ export const useDataSeriesStore = defineStore('dataseriesStore', {
 
     dataseriesMap.set(initialDataSeries.id, initialDataSeries)
     initialDataSeries.updateRawDataPoints(defaultDataPoints)
-    initialDataSeries.generateEquation()
+    initialDataSeries.generateEquation(0, 200)
     initialDataSeries.updateFitChartDataPoints()
-    
+
     return {
       dataseries: dataseriesMap,
       dataseriesList: updateDataSeriesList(dataseriesMap),
@@ -98,7 +98,7 @@ export const useDataSeriesStore = defineStore('dataseriesStore', {
       this.activeEquation = dataseries.generateEquation()
     },
 
-    updateData(regressionData: Array<DataPoint>) {
+    updateData(regressionData: Array<DataPoint>, xMin: number, xMax: number) {
       const dataseries = this.activeDataSeries as DataSeries
       dataseries.updateRawDataPoints(regressionData)
 
@@ -106,7 +106,7 @@ export const useDataSeriesStore = defineStore('dataseriesStore', {
       this.activeRawChartDataPoints = []
       this.activeRawChartDataPoints.push(...newRawChartDataPoints)
 
-      const newEquation = dataseries.generateEquation()
+      const newEquation = dataseries.generateEquation(xMin, xMax)
       Object.assign(this.activeEquation, newEquation)
 
       const newFitChartDataPoints = dataseries.updateFitChartDataPoints()
