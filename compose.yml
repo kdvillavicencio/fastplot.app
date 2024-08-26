@@ -1,0 +1,7 @@
+version: '3'
+services:
+  app:
+    container_name: fastplot
+    image: fastplot
+    ports:
+      - 4173:80
