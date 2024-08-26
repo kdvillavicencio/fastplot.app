@@ -31,3 +31,8 @@ export const EQUATION_TYPES = [
   { value:'logarithmic', name:'Logarithmic' },
   { value:'power', name:'Power' },
 ] as const
+
+export const SCALE_TYPES = [
+  { id:'linear', label:'Linear' },
+  { id:'logarithmic', label:'Logarithmic' },
+]

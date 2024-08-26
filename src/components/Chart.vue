@@ -1,34 +1,133 @@
 <template>
   <div>
-    <Scatter id="scatterChart" :data="chartData" :options="chartOptions" />
+    <div class="my-5">
+      <Fieldset legend="Chart">
+        <Scatter id="scatterChart" :data="chartData" :options="chartOptions" />
+      </Fieldset>
+    </div>
 
-    <div class="chart-settings-container">
+    <div id="chart-settings-container" class="flex flex-row gap-4">
       <Fieldset class="chart-settings" legend="Chart Settings">
-        <label for="chart-title">Chart Title</label>
-        <InputText id="chart-title" v-model="chartSettings.title" :disabled="!chartSettings.showTitle"/>
-        <!-- <InputText id="chart-title" v-model="chartSettings.title" aria-describedby="username-help" /> -->
-        <!-- <small id="username-help">Enter your username to reset your password.</small> -->    
-        <br />
 
-        <Checkbox id="chart-showTitle" v-model="chartSettings.showTitle" :binary="true" />
-        <label for="chart-showTitle">Show Title</label>
+        <div class="flex-1">
+          <label for="chart-title">Chart Title</label>
+          <InputText id="chart-title" v-model="chartSettings.title" size="small" :disabled="!chartSettings.showTitle" fluid/>
+          <!-- <InputText id="chart-title" v-model="chartSettings.title" aria-describedby="username-help" /> -->
+          <!-- <small id="username-help">Enter your username to reset your password.</small> -->    
+        </div>
 
-        <br/>
+        <div class="flex flex-col m-2 gap-1">
+          <div class="flex items-center gap-2">
+            <Checkbox id="chart-showTitle" v-model="chartSettings.showTitle" :binary="true" />
+            <label for="chart-showTitle">Show Title</label>
+          </div> 
 
-        <Checkbox id="chart-showLegend" v-model="chartSettings.showLegend" :binary="true" />
-        <label for="chart-showLegend">Show Legend</label>
+          <div class="flex items-center gap-2">
+            <Checkbox id="chart-showLegend" v-model="chartSettings.showLegend" :binary="true" />
+            <label for="chart-showLegend">Show Legend</label>
+          </div> 
 
+          <div class="flex items-center gap-2">
+            <Checkbox id="xaxis-display" v-model="xAxisSettings.titleDisplay" :binary="true" />
+            <label for="xaxis-display">Show X-Axis</label>
+          </div> 
+
+          <div class="flex items-center gap-2">
+            <Checkbox id="yaxis-display" v-model="yAxisSettings.titleDisplay" :binary="true" />
+            <label for="yaxis-display">Show Y-Axis</label>
+          </div>                         
+        </div>
+        
       </Fieldset>
 
-      <Fieldset class="scale-settings" legend="Scale Settings">
-        <!-- <Select v-model="scales" :options="scalesList" optionLabel="name" placeholder="Select data series" class="w-full md:w-56" change="changeDataSeries" /> -->
-        <!-- <InputText id="chart-title" v-model="chartSettings.title" :disabled="!chartSettings.showTitle"/> -->
-        <!-- 
-          - title
-          - min
-          - max
-        -->
+      <!-- X-Axis Settings -->
+      <Fieldset class="flex-1 flex-col gap-y-2" legend="X-Axis">
+      <!-- <div class="my-2"> -->
+
+        <!--
+        <Divider align="left" type="solid" class="m-0">
+          <b>X-Axis</b>
+        </Divider>
+         -->
+
+        <div class="flex-1">
+          <label for="chart-point" class="mb-2">Title</label>
+          <InputText class="" v-model="xAxisSettings.titleText" size="small" fluid />
+        </div>
+
+        <div class="flex-col flex-auto">
+          <label for="curvefit-type">Scale</label>
+          <Select id="curvefit-type" v-model="xAxisSettings.type" :options="scalesTypeList" 
+            optionLabel="label" optionValue="id" class="min-w-44"
+              placeholder="Select scale type" fluid></Select>          
+        </div>
+
+        <div class="flex flex-row gap-2">
+          <div class="flex-col">
+            <label for="curvefit-precision">Min</label>
+            <IconField>
+              <InputNumber id="xAxisSettings-min" v-model="xAxisSettings.min" mode="decimal" size="small" fluid />
+              <InputIcon class="clear-button pi pi-times" @click="clearMinMax('x', 'min')"/>
+            </IconField>
+          </div>
+
+          <div class="flex-col">
+            <label for="curvefit-precision">Max</label>
+            <IconField>
+              <InputNumber id="xAxisSettings-max" v-model="xAxisSettings.max" mode="decimal" size="small" fluid />
+              <InputIcon class="clear-button pi pi-times" @click="clearMinMax('x', 'max')"/>
+            </IconField>
+          </div>
+
+        </div>
+
+      <!-- </div> -->
       </Fieldset>
+
+      <!-- Y-Axis Settings -->
+      <Fieldset class="flex-1 flex-col gap-y-2" legend="Y-Axis">
+      <!-- <div class="my-2"> -->
+
+        <!--
+        <Divider align="left" type="solid" class="m-0">
+          <b>Y-Axis</b>
+        </Divider>
+         -->
+
+        <div class="flex-1">
+          <label for="chart-point" class="mb-2">Title</label>
+          <InputText class="" v-model="yAxisSettings.titleText" size="small" fluid />
+        </div>
+
+        <div class="flex-col flex-auto">
+          <label for="curvefit-type">Scale</label>
+          <Select id="curvefit-type" v-model="yAxisSettings.type" :options="scalesTypeList" 
+            optionLabel="label" optionValue="id" class="min-w-44"
+              placeholder="Select scale type" fluid></Select>          
+        </div>
+
+        <div class="flex flex-row gap-2">
+          <div class="flex-col">
+            <label for="curvefit-precision">Min</label>
+            <IconField>
+              <InputNumber id="xAxisSettings-min" v-model="yAxisSettings.min" mode="decimal" size="small" fluid />
+              <InputIcon class="clear-button pi pi-times" @click="clearMinMax('y', 'min')"/>
+            </IconField>
+          </div>
+
+          <div class="flex-col">
+            <label for="curvefit-precision">Max</label>
+            <IconField>
+              <InputNumber id="xAxisSettings-max" v-model="yAxisSettings.max" mode="decimal" size="small" fluid />
+              <InputIcon class="clear-button pi pi-times" @click="clearMinMax('y', 'max')"/>
+            </IconField>
+          </div>
+
+        </div>
+
+      <!-- </div> -->
+      </Fieldset>
+
     </div>
 
   </div>
@@ -42,19 +141,27 @@ import { Chart,
   ChartData, ChartDataset, Point,
   ScatterController, 
   LinearScale, LogarithmicScale, 
-  PointElement, LineElement, 
+  PointElement, LineElement, Tooltip,
   ChartOptions, Title, Legend } from 'chart.js'
 import { useDataSeriesStore } from '../stores/chartStore'
+import { useScalesStore, BaseScaleSettings } from '../stores/scalesStore'
+import { SCALE_TYPES } from '../types/DataTypes'
 
-Chart.register(ScatterController, LinearScale, LogarithmicScale, PointElement, LineElement, Title, Legend)
+Chart.register(ScatterController, LinearScale, LogarithmicScale, PointElement, LineElement, Title, Legend, Tooltip)
 
 const chartStore = useDataSeriesStore()
+const scalesStore = useScalesStore()
 
 const chartSettings = reactive({ 
-  title: 'Hello',
+  title: 'Sample Chart',
   showTitle: true,
   showLegend: true, 
 })
+
+const scalesTypeList = [...SCALE_TYPES]
+const xAxisSettings = reactive(scalesStore.getXAxisSettings)
+const yAxisSettings = reactive(scalesStore.getYAxisSettings)
+
 
 const datasetMap: Record<string, ChartDataset<'scatter'>> = {}
 
@@ -104,6 +211,11 @@ const chartData = computed((): ChartData<'scatter'> => {
 
 
 const chartOptions = computed(() => {
+  const scales = {
+    x: getChartScaleConfig(scalesStore.getXAxisSettings),
+    y: getChartScaleConfig(scalesStore.getYAxisSettings),
+  }
+
   return {
     responsive: true,
     // animation:false,
@@ -117,24 +229,49 @@ const chartOptions = computed(() => {
     //     to: false,
     //   }, 
     // },
-    scales: {
-        x: {
-          type: 'linear',
-          position: 'bottom'
-        }
-    },
+    scales: scales,
     plugins: {
+      legend: getLegendObject(),
       title: {
         display: chartSettings.showTitle,
         text: chartSettings.title.toString(),
-      },
-      legend: { 
-        dislay: chartSettings.showLegend,
-        position: 'bottom',
-      },
+        font: { size: 16 }
+      }
     },
   } as ChartOptions<'scatter'>
 })
+
+function getLegendObject() {
+  if(chartSettings.showLegend) {
+    return {
+      dislay: chartSettings.showLegend,
+      position: 'bottom',
+    }
+  } else {
+    return false
+  }
+}
+
+function getChartScaleConfig(settings: BaseScaleSettings) {
+  return {
+    type: settings.type,
+    position: settings.position,
+    title: { 
+      text:settings.titleText, 
+      display: settings.titleDisplay,
+      font: { size: 14 }
+    },
+    grid: { color:settings.gridColor },
+    ticks: { color:settings.tickColor },
+    min: settings.min,
+    max: settings.max,
+  }
+}
+
+function clearMinMax(axis:'x'|'y', bound:'max'|'min') {
+  if (axis === 'x') { xAxisSettings[bound] = undefined }
+  if (axis === 'y') { yAxisSettings[bound] = undefined }
+}
 
 </script>
 
@@ -148,8 +285,11 @@ const chartOptions = computed(() => {
   flex: 1;
 }
 
-.scale-settings {
+.axis-settings {
   flex: 1;
 }
 
+.clear-button {
+  cursor: pointer;
+}
 </style>
