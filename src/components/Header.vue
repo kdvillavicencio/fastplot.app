@@ -2,7 +2,7 @@
   <div>
     <Menubar >
       <template #start>
-        <p>fastplot.app</p>
+        <h2>⚡️ FastPlot</h2>
       </template>
       <!-- <template #item="{ item, props, hasSubmenu, root }">
           <a v-ripple class="flex items-center" v-bind="props.action">
@@ -17,8 +17,8 @@
           <div class="flex items-center gap-2">
               <!-- <InputText placeholder="Search" type="text" class="w-32 sm:w-auto" /> -->
               <!-- <Avatar image="/images/avatar/amyelsner.png" shape="circle" /> -->
-              <Button :icon="(darkmode)?'pi pi-moon':'pi pi-sun'" size="small" @click="toggleDarkMode()" />
-            </div>
+              <Button outlined :icon="(darkmode)?'pi pi-moon':'pi pi-sun'" @click="toggleDarkMode()" />
+          </div>
       </template>
 
     </Menubar>
@@ -27,14 +27,16 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
+// import { useScalesStore } from '../stores/scalesStore'
 
 const darkmode = ref(true)
-
+// const scalesStore = useScalesStore()
 
 function toggleDarkMode() {
     const element = document.querySelector('html') as HTMLElement;
     element.classList.toggle('my-app-dark');
     darkmode.value = element.classList.contains('my-app-dark')
+
 }
 
 </script>

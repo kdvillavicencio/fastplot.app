@@ -7,7 +7,7 @@ import Chart from './components/Chart.vue'
 
 <template>
   <Header />
-  <div class="root-container">
+  <div class="root-container gap-6">
     <Data class="data-container" />
     <Chart class="chart-container"/>
   </div>
@@ -29,7 +29,7 @@ import Chart from './components/Chart.vue'
   flex-direction: row;
   /* justify-content: space-around; */
   /* max-width: 800px; */
-  margin: 100px auto;
+  margin: 20px auto;
   padding: 10px;
 }
 
