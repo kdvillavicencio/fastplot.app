@@ -1,6 +1,6 @@
 <template>
   <div>  
-    <Toast position="bottom-left" group="bl" />
+    <Toast position="top-left" group="datapointError" />
 
     <!-- Details -->
     <!--
@@ -202,8 +202,10 @@ function parseDataPoints(datapoint: Array<DataPoint>) {
 // }
 
 function updateRawDataPoints() {
+  toast.removeGroup('datapointError')
   let xMin = 0
   let xMax = 0
+  let errArray = [] as Array<string>
   let regressionData: Array<[number, number]> = []
   const dpString = datapoints.value
   const dpArray = dpString.split('\n')
@@ -215,21 +217,30 @@ function updateRawDataPoints() {
       if (!Number(xy[0]) || !Number(xy[1])) { throw `Row ${i+1}: Not a number` }
 
       regressionData.push([ Number(xy[0]), Number(xy[1]) ])
+      if (i === 0) { xMin = Number(xy[0]); xMax = Number(xy[0]); }
       if (Number(xy[0]) < xMin) { xMin = Number(xy[0]) }
       if (Number(xy[0]) > xMax) { xMax = Number(xy[0]) }
 
     } catch (err) {
-      console.error(err)
-      toast.add({ 
-        severity: 'error', 
-        summary: 'Data Point Error', 
-        detail: err, 
-        group: 'bl', 
-        life: 5000 
-      });
+      errArray.push(err as string)
+      // console.error(err)
     }
   })
 
+  if(errArray.length > 0) {
+    let errMessage = errArray.reduce((acc, current, idx) => {
+      return `${acc}${(idx === 0) ? '' : '\n'}${current}`
+    }, '')
+    toast.add({ 
+        severity: 'error', 
+        summary: 'Data Point Error', 
+        detail: errMessage, 
+        group: 'datapointError', 
+        // life: 5000 
+      });
+
+  }
+  
   dataseriesStore.updateData(regressionData, xMin, xMax)
 }
 

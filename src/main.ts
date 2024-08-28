@@ -7,6 +7,7 @@ import App from './App.vue'
 import PrimeVue from "primevue/config";
 import Aura from "@primevue/themes/aura";
 import Menubar from 'primevue/menubar';
+import Drawer from 'primevue/drawer';
 import Fieldset from 'primevue/fieldset';
 import Divider from 'primevue/divider';
 
@@ -44,6 +45,7 @@ app.use(PrimeVue, {
 app.use(ToastService);
 
 app.component("Menubar", Menubar)
+app.component("Drawer", Drawer)
 app.component("Fieldset", Fieldset);
 app.component("Divider", Divider);
 
