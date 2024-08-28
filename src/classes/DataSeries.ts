@@ -104,8 +104,8 @@ export class DataSeries {
   }
 
   generateEquation(xMin?: number, xMax?: number): RegressionResult {
-    if (xMin) { this.xMin = xMin }
-    if (xMax) { this.xMax = 1.1 * xMax }
+    if (xMin) { this.xMin = xMin - Math.abs(0.1 * xMin) }
+    if (xMax) { this.xMax = xMax + Math.abs(0.1 * xMax) }
     const eqSettings = this.equationSettings
     this.regression = this.curveFit(eqSettings.type, { order: eqSettings.order, precision: eqSettings.precision})
     this.generateFitDataPoints(this.xMin, this.xMax, 20)
