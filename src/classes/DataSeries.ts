@@ -146,7 +146,7 @@ export class DataSeries {
 }
 
 const defaultRawSeriesSettings: SeriesSettings = {
-  name: 'Scatter series',
+  name: 'Ethanol Density',
   scale: 'y',
   pointSize: 4,
   pointSizeHover: 6,

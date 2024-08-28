@@ -2,7 +2,7 @@
   <div>
     <Menubar >
       <template #start>
-        <h2>⚡️ FastPlot</h2>
+        <h2>⚡️ FastPlot - curve fitting simplified!</h2>
       </template>
       <!-- <template #item="{ item, props, hasSubmenu, root }">
           <a v-ripple class="flex items-center" v-bind="props.action">

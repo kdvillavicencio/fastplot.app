@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import Header from './components/Header.vue'
+import Footer from './components/Footer.vue'
 import Data from './components/Data.vue'
 import Chart from './components/Chart.vue'
 // import HelloWorld from './components/HelloWorld.vue'
@@ -11,6 +12,7 @@ import Chart from './components/Chart.vue'
     <Data class="data-container" />
     <Chart class="chart-container"/>
   </div>
+  <Footer />
   <!-- <div>
     <a href="https://vitejs.dev" target="_blank">
       <img src="/vite.svg" class="logo" alt="Vite logo" />

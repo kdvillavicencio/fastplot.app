@@ -7,12 +7,12 @@ import { ChartDataPoint } from "../types/ChartTypes"
 
 export const useDataSeriesStore = defineStore('dataseriesStore', {
   state: () => {
-    const initialDataSeries = new DataSeries('Sample data', 'datapoints')
+    const initialDataSeries = new DataSeries('Ethanol Density', 'datapoints')
     const dataseriesMap = new Map()
 
     dataseriesMap.set(initialDataSeries.id, initialDataSeries)
     initialDataSeries.updateRawDataPoints(defaultDataPoints)
-    initialDataSeries.generateEquation(0, 200)
+    initialDataSeries.generateEquation(-30, 240)
     initialDataSeries.updateFitChartDataPoints()
 
     return {
@@ -149,17 +149,32 @@ export const useDataSeriesStore = defineStore('dataseriesStore', {
 //   [0.5, 5.5],
 // ]
 
+// const defaultDataPoints: Array<DataPoint> = [
+//   [0.56470588235, 151.866028708],
+//   [20.047058823, 152.440191387],
+//   [39.5294117647, 151.866028708],
+//   [59.2941176470, 150.43062200],
+//   [80.188235294, 146.411483253],
+//   [99.670588235, 140.09569377],
+//   [120, 131.770334928],
+//   [139.764705882, 122.870813397],
+//   [160.094117647, 113.110047846],
+//   [179.858823529, 100.191387559],
+// ]
+
 const defaultDataPoints: Array<DataPoint> = [
-  [0.56470588235, 151.866028708],
-  [20.047058823, 152.440191387],
-  [39.5294117647, 151.866028708],
-  [59.2941176470, 150.43062200],
-  [80.188235294, 146.411483253],
-  [99.670588235, 140.09569377],
-  [120, 131.770334928],
-  [139.764705882, 122.870813397],
-  [160.094117647, 113.110047846],
-  [179.858823529, 100.191387559],
+  [-23.2, 825.2],
+  [6.9, 800.5],
+  [36.9, 775.3],
+  [66.9, 747.8],
+  [96.9, 716.7],
+  [127, 680.6],
+  [151, 647.2],
+  [157, 637.7],
+  [187, 584],
+  [217, 507.1],
+  [228, 461.3],
+  [241, 276],
 ]
 
 function updateDataSeriesList(dataseries: Map<string, DataSeries>): Array<{ id:string, label:String }> {

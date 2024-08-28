@@ -41,8 +41,8 @@
       </Fieldset>
 
       <!-- X-Axis Settings -->
-      <Fieldset class="flex-1 flex-col gap-y-2" legend="X-Axis">
-      <!-- <div class="my-2"> -->
+      <Fieldset class="flex-1" legend="X-Axis">
+      <div class="flex flex-col gap-2">
 
         <!--
         <Divider align="left" type="solid" class="m-0">
@@ -81,12 +81,12 @@
 
         </div>
 
-      <!-- </div> -->
+      </div>
       </Fieldset>
 
       <!-- Y-Axis Settings -->
-      <Fieldset class="flex-1 flex-col gap-y-2" legend="Y-Axis">
-      <!-- <div class="my-2"> -->
+      <Fieldset class="flex-1" legend="Y-Axis">
+      <div class="flex flex-col gap-2">
 
         <!--
         <Divider align="left" type="solid" class="m-0">
@@ -125,7 +125,7 @@
 
         </div>
 
-      <!-- </div> -->
+      </div>
       </Fieldset>
 
     </div>
@@ -153,7 +153,7 @@ const chartStore = useDataSeriesStore()
 const scalesStore = useScalesStore()
 
 const chartSettings = reactive({ 
-  title: 'Sample Chart',
+  title: 'Liquid Denisty vs Temperature (at Equilibrium)',
   showTitle: true,
   showLegend: true, 
 })

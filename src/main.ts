@@ -11,6 +11,7 @@ import Fieldset from 'primevue/fieldset';
 import Divider from 'primevue/divider';
 
 import Button from "primevue/button";
+import Toast from 'primevue/toast'
 import ToastService from "primevue/toastservice";
 import Textarea from 'primevue/textarea';
 
@@ -47,6 +48,8 @@ app.component("Fieldset", Fieldset);
 app.component("Divider", Divider);
 
 app.component("Button", Button);
+app.component("Toast", Toast);
+
 app.component("InputGroup", InputGroup);
 app.component("InputText", InputText);
 app.component("InputMask", InputMask);
