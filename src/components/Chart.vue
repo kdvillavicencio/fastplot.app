@@ -153,7 +153,7 @@ const chartStore = useDataSeriesStore()
 const scalesStore = useScalesStore()
 
 const chartSettings = reactive({ 
-  title: 'Liquid Denisty vs Temperature (at Equilibrium)',
+  title: 'Sample Chart Title',
   showTitle: true,
   showLegend: true, 
 })

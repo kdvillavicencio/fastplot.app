@@ -7,7 +7,7 @@ import { ChartDataPoint } from "../types/ChartTypes"
 
 export const useDataSeriesStore = defineStore('dataseriesStore', {
   state: () => {
-    const initialDataSeries = new DataSeries('Ethanol Density', 'datapoints')
+    const initialDataSeries = new DataSeries('Random Data', 'datapoints')
     const dataseriesMap = new Map()
 
     dataseriesMap.set(initialDataSeries.id, initialDataSeries)

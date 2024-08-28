@@ -20,7 +20,7 @@ export const useScalesStore = defineStore('scalesStore', {
       x: {
         type: 'linear',
         position: 'left',
-        titleText: 'Temperature (degC)',
+        titleText: 'X-axis Title',
         titleDisplay: true,
         gridColor: '#aaaaaa50',
         tickColor: '#777777',
@@ -30,7 +30,7 @@ export const useScalesStore = defineStore('scalesStore', {
       y: {
         type: 'linear',
         position: 'left',
-        titleText: 'Density (kg/m3)',
+        titleText: 'Y-axis Title',
         titleDisplay: true,
         gridColor: '#aaaaaa50',
         tickColor: '#777777',
