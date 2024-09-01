@@ -6,17 +6,41 @@
     </div>
 
     <div id="extracted">
-      
-
+      <hot-table :settings="settings"></hot-table>
     </div>
   </div>
 
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref, reactive } from 'vue';
+import { HotTable } from '@handsontable/vue3';
+import { registerAllModules } from 'handsontable/registry';
+
+// register Handsontable's modules
+registerAllModules();
+
+let rawData: Array<Array<string|number>> = []
 
 const fileupload = ref();
+const settings = reactive({
+  data: rawData,
+  height: 'auto',
+  licenseKey: 'non-commercial-and-evaluation',
+})
+// const data = computed(() => { 
+//   return {
+//       hotSettings: {
+//         data: [],
+//         height: 'auto',
+//         licenseKey: 'non-commercial-and-evaluation',
+//       },
+//       secondColumnSettings: {
+//         title: 'Second column header',
+//       },
+//     };
+// })
+// const data = ref(rawData)
 
 const upload = async () => {
   const url = "http://localhost:5000/data/extract_from_image";
@@ -40,6 +64,8 @@ const upload = async () => {
 
     const json = await response.json();
     console.log(json);
+    settings.data.length = 0
+    settings.data.push(...json.data[0])
 
   } catch (error) {
     console.error(error);

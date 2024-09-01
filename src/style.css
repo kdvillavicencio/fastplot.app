@@ -1,4 +1,5 @@
 @import url('primeicons/primeicons.css');
+@import url('handsontable/dist/handsontable.full.css');
 
 :root {
   font-family: Roboto, Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
