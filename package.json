@@ -9,10 +9,12 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@handsontable/vue3": "^14.5.0",
     "@primevue/themes": "^4.0.5",
     "@types/regression": "^2.0.6",
     "chart.js": "^4.4.4",
     "chartjs": "^0.3.24",
+    "handsontable": "^14.5.0",
     "nanoid": "^5.0.7",
     "pinia": "^2.2.2",
     "primeicons": "^7.0.0",
