@@ -11,11 +11,12 @@ import Drawer from 'primevue/drawer';
 import Fieldset from 'primevue/fieldset';
 import Divider from 'primevue/divider';
 
-import Button from "primevue/button";
+import FileUpload from 'primevue/fileupload';
 import Toast from 'primevue/toast'
 import ToastService from "primevue/toastservice";
-import Textarea from 'primevue/textarea';
 
+import Textarea from 'primevue/textarea';
+import Button from "primevue/button";
 import InputGroup from 'primevue/inputgroup';
 import InputText from 'primevue/inputtext';
 import InputMask from 'primevue/inputmask';
@@ -49,9 +50,10 @@ app.component("Drawer", Drawer)
 app.component("Fieldset", Fieldset);
 app.component("Divider", Divider);
 
-app.component("Button", Button);
+app.component("FileUpload", FileUpload)
 app.component("Toast", Toast);
 
+app.component("Button", Button);
 app.component("InputGroup", InputGroup);
 app.component("InputText", InputText);
 app.component("InputMask", InputMask);

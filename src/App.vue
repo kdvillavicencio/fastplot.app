@@ -3,6 +3,7 @@ import Header from './components/Header.vue'
 import Footer from './components/Footer.vue'
 import Data from './components/Data.vue'
 import Chart from './components/Chart.vue'
+import Extraction from './components/Extraction.vue'
 // import HelloWorld from './components/HelloWorld.vue'
 </script>
 
@@ -12,6 +13,7 @@ import Chart from './components/Chart.vue'
     <Data class="data-container" />
     <Chart class="chart-container"/>
   </div>
+  <Extraction />
   <Footer />
   <!-- <div>
     <a href="https://vitejs.dev" target="_blank">
