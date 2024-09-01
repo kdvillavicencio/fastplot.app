@@ -106,7 +106,7 @@
           <label for="chart-point" class="mb-2">Data Point Size</label>
           <InputNumber class="" v-model="seriesSettings.pointSize" mode="decimal" showButtons :min="1" :max="10" :step="1" fluid />
         </div>
-        <div class="flex-1">my-2 
+        <div class="flex-1">
           <label for="chart-point" class="mb-2">Data Points Color</label>
           <InputGroup>
             <ColorPicker v-model="seriesSettings.pointColor" />
@@ -213,8 +213,8 @@ function updateRawDataPoints() {
     if (dp === '') { return }
     try {
       const xy = dp.split(/,|\t/)
-      if (xy.length !== 2) { throw `Row ${i+1}: number pair required`}
-      if (!Number(xy[0]) || !Number(xy[1])) { throw `Row ${i+1}: Not a number` }
+      if (xy.length !== 2) { throw `Row ${i+1}: Number pair required`}
+      if (isNaN(Number(xy[0])) || isNaN(Number(xy[1]))) { throw `Row ${i+1}: Not a number` }
 
       regressionData.push([ Number(xy[0]), Number(xy[1]) ])
       if (i === 0) { xMin = Number(xy[0]); xMax = Number(xy[0]); }

@@ -82,6 +82,11 @@ const darkmode = ref(true)
 const visibleHelpDrawer = ref(false)
 // const scalesStore = useScalesStore()
 
+// if (window.matchMedia) {
+//   const isDarkMode = window.matchMedia('prefers-color-scheme: dark').matches;
+//   if(!isDarkMode) { toggleDarkMode() }
+// }
+
 function toggleDarkMode() {
     const element = document.querySelector('html') as HTMLElement;
     element.classList.toggle('my-app-dark');
