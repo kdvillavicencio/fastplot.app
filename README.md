@@ -4,7 +4,7 @@ Skip lengthy Excel setups, do curve-fit in seconds!
 
 Try now: [fastplot.app](https://fastplot.app)
 
-![fastplot-demo](https://github.com/user-attachments/assets/a08e4ac1-e51f-4baa-85ed-27f116e7227f)
+https://github.com/user-attachments/assets/27a4dd9d-8a32-4c92-b82a-351ead4c7699
 
 ## What is FastPlot?
 
