@@ -1,6 +1,6 @@
 <template>
   <div class="self-center text-center">
-    <p class="text-slate-500 text-sm">© 2024 Kevin Villavicencio</p>
+    <p class="text-slate-500 text-sm">© 2026 Kevin Villavicencio</p>
   </div>
 </template>
 
