@@ -5,7 +5,7 @@ import './style.css'
 import App from './App.vue'
 
 import PrimeVue from "primevue/config";
-import Aura from "@primevue/themes/aura";
+import Aura from "@primeuix/themes/aura";
 import Menubar from 'primevue/menubar';
 import Drawer from 'primevue/drawer';
 import Fieldset from 'primevue/fieldset';

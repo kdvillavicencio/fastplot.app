@@ -1,9 +1,10 @@
-FROM node:latest AS build
+FROM node:26-alpine AS build
 WORKDIR /usr/src/app
-COPY package*.json /usr/src/app
-RUN npm ci
+RUN npm install -g pnpm@12.21.0
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml /usr/src/app/
+RUN pnpm install --frozen-lockfile
 COPY . /usr/src/app
-RUN npm run build
+RUN pnpm run build
 
 FROM nginx:stable-alpine AS prod
 WORKDIR /usr/src/app
